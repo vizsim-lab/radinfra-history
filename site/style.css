@@ -26,9 +26,10 @@
        takes from the bottom edge. The fallbacks are their usual sizes. */
     --timeline-h: 150px;
     --corner-h: 34px;
-    /* The timeline sits on the attribution, which needs one line or, open on a
-       narrow screen, several. */
-    --tl-bottom: max(34px, var(--corner-h));
+    /* Panel and timeline end on one line, an edge above the bottom corners: the
+       scale bar on the left, the attribution on the right, which needs one line
+       or, open on a narrow screen, several. */
+    --tl-bottom: calc(max(34px, var(--corner-h)) + var(--edge));
 }
 
 * {
@@ -131,8 +132,8 @@ select {
     z-index: 3;
     width: var(--panel-width);
     max-width: calc(100% - 2 * var(--edge));
-    /* Ends above the scale bar, which MapLibre places bottom left. */
-    max-height: calc(100% - 2 * var(--edge) - 34px);
+    /* Ends on the timeline's line, above the scale bar. */
+    max-height: calc(100% - var(--edge) - var(--tl-bottom));
     /* No padding on top: the sticky title row carries it, or content would show
        through a gap above it while scrolling. */
     padding: 0 16px 12px;
@@ -803,7 +804,7 @@ select {
 .timeline-panel {
     position: absolute;
     z-index: 2;
-    /* Right of the panel, on the attribution. */
+    /* Right of the panel, above the attribution. */
     left: calc(var(--panel-width) + 2 * var(--edge));
     right: var(--edge);
     bottom: var(--tl-bottom);
