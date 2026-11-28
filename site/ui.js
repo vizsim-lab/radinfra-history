@@ -128,6 +128,20 @@ export function setupPanel() {
             arrow.setAttribute('aria-expanded', String(!collapsed));
         });
     }
+    markMoreBelow(panel);
+}
+
+// While more of the panel lies below, its bottom fades out (.has-more in CSS). It
+// scrolls, takes the height the window and the timeline leave, and its content
+// grows and shrinks as sections fold and tables fill.
+function markMoreBelow(panel) {
+    const update = () => panel.classList.toggle('has-more',
+        panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1);
+    panel.addEventListener('scroll', update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(panel);
+    for (const child of panel.children) observer.observe(child);
+    update();
 }
 
 // The panel and the zoom buttons sit above the timeline on narrow screens, so

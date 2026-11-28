@@ -164,6 +164,25 @@ select {
     display: none;
 }
 
+/* While more lies below, the last rows fade out (ui.js sets .has-more): a strip
+   that sticks to the bottom edge, over the padding, and takes no room. */
+.legend::after {
+    content: "";
+    position: sticky;
+    bottom: -12px;
+    display: block;
+    height: 40px;
+    margin: -40px -16px 0;
+    background: linear-gradient(rgba(255, 255, 255, 0), var(--ui-surface) 85%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.legend.has-more::after {
+    opacity: 1;
+}
+
 .legend-title {
     position: sticky;
     top: 0;
@@ -1400,6 +1419,11 @@ select {
         width: auto;
         max-width: none;
         padding: 0 14px 10px;
+    }
+
+    .legend::after {
+        bottom: -10px;
+        margin-inline: -14px;
     }
 
     .legend-title {
